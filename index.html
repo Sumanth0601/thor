@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Thor's Lightning Power — Face Transformation</title>
+    <meta name="description" content="Experience Thor's awakened thunder power with AI-powered face tracking and cinematic lightning effects.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ===================== LOADING SCREEN ===================== -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <!-- Animated lightning ring loader -->
+            <div class="lightning-ring">
+                <div class="ring-arc arc-1"></div>
+                <div class="ring-arc arc-2"></div>
+                <div class="ring-arc arc-3"></div>
+                <div class="ring-core"></div>
+            </div>
+            <h1 class="loader-title">THOR PROTOCOL</h1>
+            <p id="loading-status" class="loader-status">Initializing Bifrost Link...</p>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MAIN APPLICATION ===================== -->
+    <div id="app" class="hidden">
+        <!-- Three.js Storm Background Canvas -->
+        <canvas id="storm-canvas"></canvas>
+
+        <!-- Hidden webcam video element -->
+        <video id="webcam" autoplay playsinline muted></video>
+
+        <!-- Main effects canvas (draws video + all overlays) -->
+        <canvas id="effects-canvas"></canvas>
+
+        <!-- Face detection status indicator -->
+        <div id="face-indicator" class="indicator-idle">
+            <span class="indicator-dot"></span>
+            <span id="face-status-text">Awaiting Target</span>
+        </div>
+
+        <!-- UI Controls Panel -->
+        <div id="ui-controls">
+            <button id="btn-toggle" class="ctrl-btn" title="Toggle Effects">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-label">Effects</span>
+            </button>
+            <button id="btn-power" class="ctrl-btn" title="Power Mode">
+                <span class="btn-icon">🔱</span>
+                <span class="btn-label">Power</span>
+            </button>
+            <button id="btn-fullscreen" class="ctrl-btn" title="Fullscreen">
+                <span class="btn-icon">⛶</span>
+                <span class="btn-label">Fullscreen</span>
+            </button>
+            <button id="btn-sound" class="ctrl-btn" title="Toggle Sound">
+                <span class="btn-icon">🔊</span>
+                <span class="btn-label">Sound</span>
+            </button>
+        </div>
+
+        <!-- FPS Counter -->
+        <div id="fps-display">
+            <span id="fps-value">0</span> FPS
+        </div>
+
+        <!-- Power Mode Overlay Text -->
+        <div id="power-overlay" class="hidden">
+            <span>⚡ POWER UNLEASHED ⚡</span>
+        </div>
+    </div>
+
+    <!-- ===================== CDN SCRIPTS ===================== -->
+    <!-- Three.js r160 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <!-- GSAP 3.12 -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <!-- MediaPipe Camera Utils -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js" crossorigin="anonymous"></script>
+    <!-- MediaPipe Face Mesh -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4/face_mesh.js" crossorigin="anonymous"></script>
+
+    <!-- ===================== APP SCRIPTS ===================== -->
+    <script src="js/audio.js"></script>
+    <script src="js/storm.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/face-tracker.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

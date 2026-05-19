@@ -1,0 +1,419 @@
+/* ============================================================
+   THOR'S LIGHTNING POWER — STYLES
+   Cinematic dark storm aesthetic with neon electric energy
+   ============================================================ */
+
+/* ---------- CSS Custom Properties (Design Tokens) ---------- */
+:root {
+    --bg-void: #05050a;
+    --bg-storm: #0a0a14;
+    --blue-electric: #4dc9f6;
+    --blue-core: #a8e6ff;
+    --blue-deep: #1a3a5c;
+    --blue-glow: rgba(77, 201, 246, 0.5);
+    --white-flash: #f0f4ff;
+    --text-primary: #e0e8f0;
+    --text-secondary: #7a8a9a;
+    --glass-bg: rgba(10, 14, 30, 0.65);
+    --glass-border: rgba(77, 201, 246, 0.2);
+    --font-display: 'Orbitron', monospace;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---------- Camera Shake Keyframes ---------- */
+@keyframes cameraShake {
+    0%   { transform: translate(0, 0); }
+    10%  { transform: translate(-3px, 2px); }
+    20%  { transform: translate(4px, -2px); }
+    30%  { transform: translate(-2px, 4px); }
+    40%  { transform: translate(3px, -3px); }
+    50%  { transform: translate(-4px, 1px); }
+    60%  { transform: translate(2px, -4px); }
+    70%  { transform: translate(-1px, 3px); }
+    80%  { transform: translate(4px, 2px); }
+    90%  { transform: translate(-3px, -1px); }
+    100% { transform: translate(0, 0); }
+}
+
+.shake {
+    animation: cameraShake 0.15s ease-in-out;
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-void);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loading-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Animated Lightning Ring */
+.lightning-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.ring-arc {
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-radius: 50%;
+}
+
+.arc-1 {
+    border-top-color: var(--blue-electric);
+    animation: spinRing 1.2s linear infinite;
+    filter: drop-shadow(0 0 8px var(--blue-electric));
+}
+
+.arc-2 {
+    border-right-color: var(--blue-core);
+    animation: spinRing 1.8s linear infinite reverse;
+    filter: drop-shadow(0 0 6px var(--blue-core));
+    inset: 10px;
+}
+
+.arc-3 {
+    border-bottom-color: var(--blue-electric);
+    animation: spinRing 2.4s linear infinite;
+    filter: drop-shadow(0 0 10px var(--blue-electric));
+    inset: 20px;
+}
+
+.ring-core {
+    position: absolute;
+    inset: 35px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue-core) 0%, transparent 70%);
+    animation: pulseCore 1.5s ease-in-out infinite;
+}
+
+@keyframes spinRing {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulseCore {
+    0%, 100% { opacity: 0.4; transform: scale(0.8); }
+    50%      { opacity: 1;   transform: scale(1.2); }
+}
+
+.loader-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    font-weight: 900;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, var(--blue-electric), var(--blue-core), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px var(--blue-glow));
+}
+
+.loader-status {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    min-height: 1.4em;
+}
+
+.progress-bar {
+    width: min(300px, 80vw);
+    height: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue-deep), var(--blue-electric), var(--blue-core));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 12px var(--blue-glow);
+}
+
+/* ============================================================
+   MAIN APPLICATION LAYOUT
+   ============================================================ */
+#app {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-void);
+}
+
+/* Storm background (Three.js) */
+#storm-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Hidden webcam feed */
+#webcam {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+}
+
+/* Main effects canvas (video + overlays) */
+#effects-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+/* ============================================================
+   FACE DETECTION INDICATOR
+   ============================================================ */
+#face-indicator {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all var(--transition-smooth);
+    user-select: none;
+}
+
+.indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transition: all var(--transition-smooth);
+}
+
+.indicator-idle .indicator-dot {
+    background: var(--text-secondary);
+    box-shadow: 0 0 6px rgba(122, 138, 154, 0.4);
+}
+
+.indicator-active .indicator-dot {
+    background: var(--blue-electric);
+    box-shadow: 0 0 12px var(--blue-glow), 0 0 24px var(--blue-glow);
+    animation: pulseDot 1s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.4); }
+}
+
+/* ============================================================
+   UI CONTROLS
+   ============================================================ */
+#ui-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 12px;
+    padding: 12px 20px;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+}
+
+.ctrl-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+    font-family: var(--font-body);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ctrl-btn:hover {
+    background: rgba(77, 201, 246, 0.1);
+    border-color: var(--glass-border);
+    color: var(--blue-electric);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(77, 201, 246, 0.15);
+}
+
+.ctrl-btn:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.ctrl-btn.active {
+    background: rgba(77, 201, 246, 0.15);
+    border-color: var(--blue-electric);
+    color: var(--blue-core);
+    box-shadow: 0 0 20px rgba(77, 201, 246, 0.2), inset 0 0 15px rgba(77, 201, 246, 0.05);
+}
+
+.btn-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.btn-label {
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* ============================================================
+   FPS DISPLAY
+   ============================================================ */
+#fps-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+}
+
+#fps-value {
+    color: var(--blue-electric);
+    font-weight: 700;
+}
+
+/* ============================================================
+   POWER MODE OVERLAY
+   ============================================================ */
+#power-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 8;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: var(--blue-core);
+    text-shadow:
+        0 0 20px var(--blue-electric),
+        0 0 60px var(--blue-glow),
+        0 0 100px rgba(77, 201, 246, 0.3);
+    pointer-events: none;
+    animation: powerPulse 0.6s ease-out forwards;
+}
+
+@keyframes powerPulse {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    50%  { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+    #ui-controls {
+        bottom: 16px;
+        gap: 6px;
+        padding: 10px 14px;
+        border-radius: 16px;
+    }
+
+    .ctrl-btn {
+        padding: 8px 10px;
+        border-radius: 10px;
+    }
+
+    .btn-icon { font-size: 1.2rem; }
+    .btn-label { font-size: 0.5rem; }
+
+    #face-indicator {
+        top: 12px;
+        padding: 8px 16px;
+        font-size: 0.6rem;
+    }
+
+    #fps-display {
+        top: 12px;
+        right: 12px;
+        font-size: 0.55rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .btn-label { display: none; }
+    .ctrl-btn { padding: 10px; }
+}
